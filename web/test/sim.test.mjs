@@ -1,0 +1,3 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import {sample,duration} from '../src/sim.mjs';
+test('initial and final simulated values',()=>{assert.equal(sample(0).data.voltage_mv,4200); const s=sample(duration); assert.equal(s.data.capacity_mah,2500); assert.equal(s.data.voltage_mv,3000); assert.equal(s.data.state,'COMPLETED'); assert.equal(s.data.simulated,true)});
+test('stop and capacity monotonic',()=>{assert.equal(sample(50,'STOPPED').data.current_ma,0);assert.ok(sample(100).data.energy_mwh>sample(50).data.energy_mwh);assert.equal(sample(-1).data.elapsed_s,0);assert.equal(sample(duration+1).data.elapsed_s,duration)});

@@ -1,0 +1,4 @@
+# Safety gate
+P0/P1 is software-only. Do not attach reclaimed lithium cells or active load hardware. CPSC warns against consumer use of loose 18650 cells removed from battery packs: https://www.cpsc.gov/Newsroom/News-Releases/2021/CPSC-Issues-Consumer-Safety-Warning-Serious-Injury-or-Death-Can-Occur-if-Lithium-Ion-Battery-Cells-Are-Separated-from-Battery-Packs-and-Used-to-Power-Devices
+
+Future hardware requires independent fail-off protection for undervoltage, overcurrent, reverse polarity, overtemperature and controller failure; physical stop; appropriate enclosure, wiring and load thermal design. A trained technician must review the specific design, parts and cell datasheets before connection. Validate with a current-limited bench source/dummy load, not scrap cells. Capacity and internal resistance cannot establish safety. Never charge unknown or damaged cells. No unattended testing. No battery charging in V1.

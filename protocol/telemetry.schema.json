@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "protocol",
+    "type",
+    "sequence",
+    "device_id",
+    "session_id",
+    "channel_id",
+    "uptime_ms",
+    "data"
+  ],
+  "properties": {
+    "protocol": {
+      "const": 1
+    },
+    "type": {
+      "const": "telemetry"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "channel_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "uptime_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "voltage_mv",
+        "current_ma",
+        "temperature_c",
+        "capacity_mah",
+        "energy_mwh",
+        "resistance_mohm",
+        "elapsed_s",
+        "state",
+        "simulated"
+      ],
+      "properties": {
+        "voltage_mv": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "current_ma": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "temperature_c": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "capacity_mah": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "energy_mwh": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "resistance_mohm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "elapsed_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "state": {
+          "enum": [
+            "IDLE",
+            "PRECHECK",
+            "RUNNING",
+            "STOPPED",
+            "COMPLETED",
+            "FAULT"
+          ]
+        },
+        "simulated": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

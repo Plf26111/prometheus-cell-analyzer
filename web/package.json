@@ -1,0 +1,21 @@
+{
+  "name": "prometheus-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "vite": "6.3.5",
+    "typescript": "5.8.3",
+    "@types/react": "18.3.20",
+    "@types/react-dom": "18.3.6"
+  }
+}
