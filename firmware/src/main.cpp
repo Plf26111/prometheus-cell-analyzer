@@ -23,10 +23,12 @@ String payload(){
   snprintf(buf,sizeof(buf),"{\"protocol\":1,\"type\":\"telemetry\",\"sequence\":%lu,\"device_id\":\"PROM-SIM\",\"session_id\":\"DEMO\",\"channel_id\":1,\"uptime_ms\":%lu,\"data\":{\"voltage_mv\":%u,\"current_ma\":0,\"temperature_c\":25.0,\"capacity_mah\":0,\"energy_mwh\":0,\"resistance_mohm\":null,\"elapsed_s\":0,\"state\":\"IDLE\",\"simulated\":true}}",(unsigned long)seq,(unsigned long)millis(),4200U);
   return String(buf);
 }
+// Keep network services offline pending a reviewed Arduino-ESP32 upgrade.
+constexpr bool networkEnabled = false;
 void setup(){
   Serial.begin(115200);
   // No physical load or battery GPIO configured.
-  if(strlen(PROM_AP_PASSWORD)<8){Serial.println("Set a unique AP password in local_config.h before enabling network.");return;}
+  if(!networkEnabled || strlen(PROM_AP_PASSWORD)<8){Serial.println("P1 offline: network disabled.");return;}
   WiFi.mode(WIFI_AP_STA);
   WiFi.softAP("PROMETHEUS",PROM_AP_PASSWORD);
   if(strlen(PROM_STA_SSID)>0) WiFi.begin(PROM_STA_SSID,PROM_STA_PASSWORD);
@@ -39,7 +41,7 @@ void setup(){
   Serial.println(WiFi.softAPIP());
 }
 void loop(){
-  if(strlen(PROM_AP_PASSWORD)<8){delay(100);return;}
+  if(!networkEnabled || strlen(PROM_AP_PASSWORD)<8){delay(100);return;}
   http.handleClient();ws.loop();
   if(millis()-last>=1000){last=millis();seq++;String message=payload();ws.broadcastTXT(message);}
   delay(2);
