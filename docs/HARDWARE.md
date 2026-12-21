@@ -19,3 +19,5 @@ Budget R$100 is a goal, not an approval to omit protection. The actual costs of 
 Measurement formulas for simulated or calibrated samples: Q_mAh = sum(I_mA × dt_seconds / 3600); E_mWh = sum(V_mV × I_mA × dt_seconds / 3600000). DC resistance is deltaV/deltaI, but contact resistance and timing affect result. INA226 supports shunt/bus measurement, programmable averaging and calibration: https://www.ti.com/lit/ds/symlink/ina226.pdf. Do not treat module resolution as achieved precision.
 
 Required before purchase: confirm exact inventory (ESP32, soldering iron, bench source, cables), specific compatible manufacturer cell datasheet and test fixture, independent cutoff design reviewed by technician, worst-case power and thermal budget, shunt calibration and fault-injection validation plan.
+
+Historical estimates only. See the [updated review and budget scenarios](P2.md) before considering costs.

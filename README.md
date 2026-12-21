@@ -24,3 +24,7 @@ Em `web`, use `npm ci`, `npm test` e `npm run build`. Com `npm run dev`, escolha
 - Chrome 159 via Playwright em localhost, build de produção e relógio virtual a 300×. Verificados PRECHECK, RUNNING, bloqueio em FAULT, reconhecimento, reset sem retomada, parada e conclusão. Após recarregar em IDLE, o histórico manteve três registros e o CSV marcou todos com simulated=true. Nenhuma exceção de página.
 - PlatformIO 6.2.0 compilou esp32dev com espressif32 6.10.0. Sem gravação, execução em placa ou ensaio elétrico.
 - Triagem manual de avisos públicos para Arduino-ESP32 2.0.17, ESP-IDF 4.4.7 e [WebSockets 2.6.1](https://github.com/Links2004/arduinoWebSockets/security/advisories). A versão do core está nas faixas de [serveStatic](https://github.com/espressif/arduino-esp32/security/advisories/GHSA-vqp8-ppw3-8mc7) e [multipart](https://github.com/espressif/arduino-esp32/security/advisories/GHSA-8cmm-3887-r32j). O bloqueio de rede reduz exposição. As dependências do firmware ainda precisam de atualização e nova revisão antes de ativar serviços. A triagem não cobre toda a cadeia de ferramentas.
+
+## P2 em revisão
+
+Veja a [lista preliminar, critérios técnicos e orçamento](docs/P2.md). A viabilidade de R$ 100 permanece em aberto. Compra e montagem aguardam revisão técnica.
