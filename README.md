@@ -2,16 +2,6 @@
 
 Analisador experimental de células com ESP32 e interface web local. A primeira versão funciona **somente em simulação**; não conecte uma bateria ou carga física.
 
-## Uso no Mac ou PC
-Requer Node.js 20.19+ e npm.
-```sh
-git clone https://github.com/Plf26111/prometheus-cell-analyzer.git
-cd prometheus-cell-analyzer/web
-npm ci
-npm run dev
-```
-Abra o endereço exibido pelo Vite. `npm test` executa testes do simulador; `npm run build` verifica tipos e gera arquivos estáticos.
-
 ## Firmware experimental
 Instale PlatformIO e execute `cd firmware && pio run`. A P1 mantém a rede do ESP32 desativada mesmo com credenciais locais. Leia os documentos antes de avançar.
 
