@@ -11,3 +11,5 @@ Storage target: NVS for settings; LittleFS for finalized sessions and 5-second c
 State machine target: IDLE → PRECHECK → RUNNING → COMPLETED or FAULT; STOPPED for manual cancellation. Fault acknowledgment cannot restart tests. Future physical measurements run only after local hardware authorization. No GPIO actuation in P1.
 
 The browser reducer emits PRECHECK for one timer cycle (synthetic only), then RUNNING. STOPPED, COMPLETED and injected FAULT save a final summary. Acknowledgement returns to IDLE. Reset discards active progress. No reload resumes a session. IndexedDB and CSV accept only terminal channel 1 SIMULATOR summaries with simulated=true. The ESP32 demo remains independent.
+
+[Lite](LITE.md) adds an independent Uno simulator target and a loopback-only Python bridge. The read-only ?lite view shares the React build and styles, without writing to browser history or controlling the device.

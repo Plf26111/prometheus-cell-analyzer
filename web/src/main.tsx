@@ -1,3 +1,4 @@
+import Lite from "./Lite";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { sample, duration, transition, isBrowserResult } from "./sim.mjs";
@@ -275,4 +276,4 @@ function App() {
     </main>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(new URLSearchParams(location.search).has("lite") ? <Lite /> : <App />);

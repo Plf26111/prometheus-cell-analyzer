@@ -21,3 +21,5 @@ Measurement formulas for simulated or calibrated samples: Q_mAh = sum(I_mA × dt
 Required before purchase: confirm exact inventory (ESP32, soldering iron, bench source, cables), specific compatible manufacturer cell datasheet and test fixture, independent cutoff design reviewed by technician, worst-case power and thermal budget, shunt calibration and fault-injection validation plan.
 
 Historical estimates only. See the [updated review and budget scenarios](P2.md) before considering costs.
+
+[Lite with existing Uno](LITE.md) updates the purchasing assumptions for the USB variant.
